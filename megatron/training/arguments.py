@@ -3148,6 +3148,10 @@ def _add_experimental_args(parser):
     group.add_argument('--hybrid-override-pattern', type=str, default=None,
                        help='Deprecated. Use --hybrid-layer-pattern instead. '
                        'If specified, its value will be forwarded to --hybrid-layer-pattern.')
+    group.add_argument('--hybrid-attention-ratio', type=float, default=None,
+                       help='Deprecated. Use --hybrid-layer-pattern instead. '
+                       'Ratio of attention layers in a hybrid Mamba-Attention model. '
+                       'Kept for backward compatibility with megatron-bridge checkpoint conversion.')
     group.add_argument('--yaml-cfg', type=str, default=None,
                        help = 'Config file to add additional arguments')
 

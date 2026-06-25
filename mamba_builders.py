@@ -31,6 +31,8 @@ def mamba_builder(args, pre_process, post_process, vp_stage=None, config=None, p
         vocab_size=args.padded_vocab_size,
         max_sequence_length=args.max_position_embeddings,
         hybrid_layer_pattern=args.hybrid_layer_pattern,
+        hybrid_attention_ratio=getattr(args, 'hybrid_attention_ratio', None),
+        hybrid_mlp_ratio=getattr(args, 'hybrid_mlp_ratio', None),
         pre_process=pre_process,
         post_process=post_process,
         fp16_lm_cross_entropy=args.fp16_lm_cross_entropy,

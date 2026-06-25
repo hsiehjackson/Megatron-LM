@@ -95,6 +95,12 @@ def get_batch(data_iterator, vp_stage=None):
     local_cp_size = batch.pop('local_cp_size', None)
     if local_cp_size is not None:
         local_cp_size = int(local_cp_size.item())
+        # Cap local_cp_size at context_parallel_size to prevent Mamba assertion failure
+        # when fill_empty_gpus expands groups beyond what nheads_local_tp can handle
+        # nheads_local_tp = nheads // tp_size = 256 // 8 = 32; cp_size must divide 32
+        max_cp = get_context_parallel_world_size()
+        if max_cp > 0 and local_cp_size > max_cp:
+            local_cp_size = max_cp
 
     if cu_seqlens is not None:
         assert (
